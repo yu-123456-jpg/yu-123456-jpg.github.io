@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070e">
+  <meta name="description" content="岁启 2027 元旦献礼：在环绕的星屑与绽放的烟火里，倒数新年的到来，写下一句会被星光收藏的心愿。">
+  <meta property="og:title" content="岁启 2027 · 把心愿放进星光里">
+  <meta property="og:description" content="一场为你点亮的新年星火，一封写给 2027 的星光请柬。">
+  <meta property="og:url" content="https://yu-123456-jpg.github.io/xuqi-2027/">
+  <link rel="canonical" href="https://yu-123456-jpg.github.io/xuqi-2027/">
+  <meta property="og:image" content="https://yu-123456-jpg.github.io/xuqi-2027/assets/social-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>岁启 2027 · 把心愿放进星光里</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/NotoSerifSC-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <script defer src="assets/js/aura.js"></script>
+  <script defer src="assets/js/particle-engine.js"></script>
+  <script defer src="assets/js/soundscape.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="i-star4" viewBox="0 0 24 24"><path d="M12 1.6c.8 6.4 4 9.6 10.4 10.4C16 12.8 12.8 16 12 22.4 11.2 16 8 12.8 1.6 12 8 11.2 11.2 8 12 1.6Z"/></symbol>
+    <symbol id="i-star8" viewBox="0 0 24 24"><path d="M12 1.4c.5 4.8 1.9 7.6 4.1 8.7L22.6 12l-6.5 1.9c-2.2 1.1-3.6 3.9-4.1 8.7-.5-4.8-1.9-7.6-4.1-8.7L1.4 12l6.5-1.9C10.1 9 11.5 6.2 12 1.4Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5H4ZM15.5 9a4.3 4.3 0 0 1 0 6M18.3 6.4a8 8 0 0 1 0 11.2"/></symbol>
+    <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5H4ZM16 9.5l4.5 5M20.5 9.5l-4.5 5"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.5c1.2 4.6 5.8 6.2 5.8 11.3a5.8 5.8 0 0 1-11.6 0c0-2.8 1.5-4.4 2.9-6.2.2 2 1 3.2 2.2 3.6-.4-3.4.3-6.1.7-8.7Z"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4.5 11.5c0-3.7 1.8-6 5.2-7.2l.8 1.5c-1.9.8-2.9 2-3.1 3.7h2.8v5.7H4.5v-3.7Zm9 0c0-3.7 1.8-6 5.2-7.2l.8 1.5c-1.9.8-2.9 2-3.1 3.7h2.8v5.7h-5.7v-3.7Z"/></symbol>
+  </svg>
+
+  <div class="site-atmos" aria-hidden="true">
+    <canvas id="aura-canvas"></canvas>
+    <div class="aura-fallback"></div>
+    <canvas id="particle-canvas"></canvas>
+    <div class="atmos-vignette"></div>
+    <div class="atmos-grain"></div>
+  </div>
+  <canvas id="spark-canvas" aria-hidden="true"></canvas>
+  <div id="cursor-glow" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i id="progress-bar"></i></div>
+
+  <header class="site-head">
+    <a class="brand" href="#top" aria-label="岁启 2027 · 返回序章">
+      <span class="brand-star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star4"/></svg></span>
+      <span class="brand-word">岁启 <em>2027</em></span>
+    </a>
+    <p class="head-edition"><span>VOL. 01</span><i></i><span>元旦献礼</span><i></i><span>DEC 2026 — JAN 2027</span></p>
+    <nav class="head-nav" aria-label="主导航">
+      <a href="#wish-board">星河留言</a>
+      <a href="#rituals">新岁三愿</a>
+      <button class="sound-btn" id="sound-toggle" type="button" aria-press="false" aria-label="开启环境音效">
+        <svg viewBox="0 0 24 24"><use id="sound-icon-use" href="#i-sound-off"/></svg>
+        <span id="sound-label">环境音 · 关</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="2027 元旦 · 新岁启幕">
+      <div class="hero-orbits" aria-hidden="true">
+        <i class="orb orb-a"></i><i class="orb orb-b"></i><i class="orb orb-c"></i>
+        <span class="orb-mark mark-a">+</span><span class="orb-mark mark-b">✦</span><span class="orb-mark mark-c">+</span>
+      </div>
+      <div class="hero-year" aria-hidden="true">2027</div>
+
+      <div class="hero-copy">
+        <p class="kicker hero-kicker"><span class="kicker-line"></span> NEW YEAR GALA · 2027 <span class="kicker-star">✦</span> <span>致每一个向光而行的你</span></p>
+        <h1 class="hero-title" aria-label="新岁启幕">
+          <span class="ht-line"><span class="ht-char">新</span><span class="ht-char">岁</span></span>
+          <span class="ht-line ht-line-two"><span class="ht-char ht-gold">启</span><span class="ht-char ht-gold">幕</span><span class="ht-script" aria-hidden="true">A NEW<br>CHAPTER</span></span>
+        </h1>
+        <p class="hero-lead">把未写完的章节，交给新年的第一束光。<br>愿这一刻的星火，照亮你全部的远方。</p>
+        <div class="hero-acts">
+          <button class="btn btn-gold" id="open-compose" type="button">
+            <span class="btn-shine" aria-hidden="true"></span>
+            <span class="btn-label">写下心愿</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="btn btn-ghost" id="ignight-btn" type="button">
+            <span class="spark-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-flame"/></svg></span>
+            <span class="btn-label">点燃一场星火</span>
+          </button>
+        </div>
+        <p class="hero-hint"><span class="hint-ripple" aria-hidden="true"><i></i></span>轻触星空，也会为你绽开一朵光</p>
+      </div>
+
+      <aside class="hero-side" aria-label="新年倒数计时">
+        <div class="side-top"><span class="side-no">NO. 01</span><span class="side-line"></span><span class="side-word">迎新序</span></div>
+        <p class="count-note" id="count-note">距离 2027.01.01 · 00:00 还有</p>
+        <div class="countdown" id="countdown" role="timer" aria-label="距离 2027 元旦倒计时">
+          <div class="cd-cell"><strong id="cd-days">00</strong><span class="cd-label">天<i>DAYS</i></span></div>
+          <span class="cd-split" aria-hidden="true">:</span>
+          <div class="cd-cell"><strong id="cd-hours">00</strong><span class="cd-label">时<i>HOURS</i></span></div>
+          <span class="cd-split" aria-hidden="true">:</span>
+          <div class="cd-cell"><strong id="cd-mins">00</strong><span class="cd-label">分<i>MINUTES</i></span></div>
+          <span class="cd-split" aria-hidden="true">:</span>
+          <div class="cd-cell"><strong id="cd-secs">00</strong><span class="cd-label">秒<i>SECONDS</i></span></div>
+        </div>
+        <div class="side-rule"><i></i></div>
+        <div class="side-foot">
+          <p>于岁末的夜色里，<br>等一场万象更新。</p>
+          <div class="side-seal" aria-label="2027 元旦纪念章"><span>2027</span><small>NEW YEAR</small><i>✦</i></div>
+        </div>
+        <p class="side-zone"><span class="live-dot"></span> 北京时间 · UTC+8</p>
+      </aside>
+
+      <div class="scroll-cue" aria-hidden="true"><span>SCROLL TO EXPLORE</span><i></i></div>
+      <div class="hero-corner" aria-hidden="true"><span>朝暮更迭</span><span>星火长明</span></div>
+    </section>
+
+    <section class="wish-section" id="wish-board" aria-label="星河留言墙">
+      <header class="sec-head">
+        <div class="sec-head-top">
+          <p class="kicker"><span class="kicker-index">02</span><span class="kicker-line"></span> STARLIGHT GUESTBOOK <span class="kicker-line short"></span></p>
+          <p class="sec-side-note">每一句真心，都值得被星光收藏。</p>
+        </div>
+        <h2 class="sec-title">把心愿，<em>放进星光里。</em></h2>
+        <p class="sec-desc">在这里写下一句想对新岁说的话。它会化作一颗星，留在所有人的夜空里，也替你亮着。</p>
+      </header>
+
+      <div class="wish-console glass">
+        <div class="console-head">
+          <div class="console-title">
+            <span class="console-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star8"/></svg></span>
+            <div><p class="mini-kicker">MAKE A WISH · 点亮你的心愿星</p><h3>写一句，寄给 2027。</h3></div>
+          </div>
+          <p class="console-note">落笔即成星光，发出后所有来访者都能看见。</p>
+        </div>
+        <form id="wish-form" class="wish-form" autocomplete="off" novalidate>
+          <div class="form-row">
+            <div class="form-field field-name">
+              <label for="inp-name"><span>你的署名</span><i>SIGNATURE</i></label>
+              <div class="inp-wrap"><input id="inp-name" name="name" type="text" maxlength="16" placeholder="怎么称呼你" aria-describedby="form-status" required><span class="inp-count" id="name-count">0 / 16</span></div>
+            </div>
+            <fieldset class="form-field field-color">
+              <legend><span>选一束星色</span><i>STARLIGHT</i></legend>
+              <div class="swatches" role="radiogroup" aria-label="星愿颜色">
+                <label class="swatch" data-color="gold"><input type="radio" name="color" value="gold" checked><span class="swatch-dot" aria-hidden="true"></span><span class="swatch-name">金辉</span></label>
+                <label class="swatch" data-color="cyan"><input type="radio" name="color" value="cyan"><span class="swatch-dot" aria-hidden="true"></span><span class="swatch-name">极光</span></label>
+                <label class="swatch" data-color="rose"><input type="radio" name="color" value="rose"><span class="swatch-dot" aria-hidden="true"></span><span class="swatch-name">绯霞</span></label>
+                <label class="swatch" data-color="violet"><input type="radio" name="color" value="violet"><span class="swatch-dot" aria-hidden="true"></span><span class="swatch-name">星紫</span></label>
+                <label class="swatch" data-color="jade"><input type="radio" name="color" value="jade"><span class="swatch-dot" aria-hidden="true"></span><span class="swatch-name">青岚</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="form-field field-wish">
+            <label for="inp-content"><span>你的心愿</span><i>YOUR WISH FOR THE NEW YEAR</i></label>
+            <div class="inp-wrap texta-wrap"><textarea id="inp-content" name="content" rows="3" maxlength="120" placeholder="愿新岁，……" aria-describedby="form-status char-count" required></textarea><span class="inp-count"><b id="char-count">0</b> / 120</span></div>
+          </div>
+          <div class="form-foot">
+            <p class="form-status" id="form-status" role="status" aria-live="polite"><span class="status-star" aria-hidden="true">✦</span><span id="form-status-text">不必字字雕琢，真心就足够明亮。</span></p>
+            <button class="btn btn-gold btn-send" id="send-wish" type="submit">
+              <span class="btn-shine" aria-hidden="true"></span><span class="btn-label">送入星河</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="board-bar">
+        <div class="board-tabs" role="tablist" aria-label="星愿排序方式">
+          <button class="board-tab is-active" type="button" role="tab" aria-selected="true" data-sort="newest">最新星愿</button>
+          <button class="board-tab" type="button" role="tab" aria-selected="false" data-sort="hot">最亮星光</button>
+          <i class="tab-inker" id="tab-inker" aria-hidden="true"></i>
+        </div>
+        <p class="board-live"><span class="live-dot"></span> 星河正在流转 <i>·</i> 已有 <strong id="wish-total">0</strong> 颗心愿星被点亮</p>
+      </div>
+
+      <div class="wish-grid" id="wish-grid" aria-live="polite" aria-label="心愿星列表">
+        <article class="wish-card skeleton" aria-hidden="true"><i></i><i></i><i></i></article>
+        <article class="wish-card skeleton" aria-hidden="true"><i></i><i></i><i></i></article>
+        <article class="wish-card skeleton" aria-hidden="true"><i></i><i></i><i></i></article>
+      </div>
+      <div class="wish-empty" id="wish-empty" hidden><span>✦</span><p>这片夜空还在等第一颗星。</p><button class="text-link" type="button" id="empty-write">写下第一句心愿</button></div>
+      <div class="wish-error" id="wish-error" hidden><p>星河暂时有些拥挤，请稍候片刻再试。</p><button class="btn btn-ghost small" type="button" id="retry-wishes">重新连接星河</button></div>
+      <div class="load-wrap"><button class="load-more" id="load-more" type="button" hidden><span>再拾几缕星光</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up"/></svg></button><p class="load-end" id="load-end" hidden><i></i><span>所有星光，皆已入目</span><i></i></p></div>
+    </section>
+
+    <section class="ritual-section" id="rituals" aria-label="新岁三愿">
+      <header class="sec-head ritual-head">
+        <div class="sec-head-top">
+          <p class="kicker"><span class="kicker-index">03</span><span class="kicker-line"></span> NEW YEAR RITUALS <span class="kicker-line short"></span></p>
+          <p class="sec-side-note">迎新之前，先为心留一点位置。</p>
+        </div>
+        <h2 class="sec-title">新岁之前，<em>做三件小事。</em></h2>
+      </header>
+      <div class="ritual-grid">
+        <article class="ritual-card glass">
+          <div class="ritual-top"><span class="ritual-no">01</span><div class="ritual-art" aria-hidden="true"><svg viewBox="0 0 150 84"><path d="M8 62C30 40 44 68 63 46S96 22 140 26" class="art-line"/><circle cx="63" cy="46" r="3.2"/><circle cx="104" cy="29" r="2.2"/><use href="#i-star4" x="122" y="12" width="18" height="18" class="art-star"/></svg></div></div>
+          <p class="ritual-en">WRITE IT DOWN</p>
+          <h3>写一句真心</h3>
+          <p>把说不出口的祝福交给星光保管。它不会消散，只会在某个夜晚，轻轻回望你。</p>
+          <a class="text-link" href="#wish-form" id="ritual-write">去写一句 <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="ritual-card glass">
+          <div class="ritual-top"><span class="ritual-no">02</span><div class="ritual-art" aria-hidden="true"><svg viewBox="0 0 150 84"><ellipse cx="76" cy="44" rx="62" ry="22" class="art-line"/><ellipse cx="76" cy="44" rx="38" ry="34" class="art-line faint"/><circle cx="76" cy="44" r="13" class="art-core"/><circle cx="76" cy="44" r="4.5"/><path d="M76 4v10M76 74v10M6 44h12M134 44h12" class="art-ticks"/></svg></div></div>
+          <p class="ritual-en">COUNT IT TOGETHER</p>
+          <h3>在倒数里相拥</h3>
+          <p>跨年夜 23:59:50，放下手里的事，和重要的人一起数到零。让第一声「新年快乐」落在彼此眼里。</p>
+          <a class="text-link" href="#top" id="ritual-count">回到倒数 <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+        </article>
+        <article class="ritual-card glass">
+          <div class="ritual-top"><span class="ritual-no">03</span><div class="ritual-art" aria-hidden="true"><svg viewBox="0 0 150 84"><circle cx="75" cy="82" r="58" class="art-line"/><circle cx="75" cy="82" r="42" class="art-line faint"/><path d="M75 80V24M75 24l-14 16M75 24l14 16" class="art-star"/><path d="M22 80h106" class="art-line faint"/></svg></div></div>
+          <p class="ritual-en">CARRY THE LIGHT</p>
+          <h3>带一束光出发</h3>
+          <p>新年的第一天，做一件让未来的你心存感谢的小事。哪怕很小，也是在为新岁点灯。</p>
+          <button class="text-link" type="button" id="ritual-lignt">领一束星火 <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star4"/></svg></button>
+        </article>
+      </div>
+
+      <div class="interlude glass">
+        <span class="interlude-star star-left" aria-hidden="true">✦</span>
+        <span class="interlude-star star-right" aria-hidden="true">✦</span>
+        <p class="mini-kicker">A NOTE FOR THE NEW YEAR</p>
+        <blockquote class="interlude-quote">凡是过往，皆为序章。<br><em>凡是将来，皆有星光。</em></blockquote>
+        <button class="btn btn-ghost" id="graind-btn" type="button"><span class="spark-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-flame"/></svg></span><span class="btn-label">提前点亮跨年星火</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-inner">
+      <p class="kicker foot-kicker"><span class="kicker-line"></span> UNTIL NEXT YEAR <span class="kicker-line"></span></p>
+      <p class="foot-big">愿新岁，<em>万事有光。</em></p>
+      <div class="foot-base">
+        <span>© 2027 岁启 AURORA · 元旦献礼</span>
+        <span class="foot-mid">以星光为笺 · 与所爱之人共赴新程</span>
+        <a class="back-top" href="#top">回到序章 <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">请开启浏览器的 JavaScript，星火与留言墙需要它才能如期亮起。</div></noscript>
+</body>
+</html>
